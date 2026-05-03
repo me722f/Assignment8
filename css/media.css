@@ -1,0 +1,55 @@
+@media (max-width: 991px) {
+  .wfd-actions {
+    padding: 1rem 0;
+    align-items: flex-start;
+  }
+
+  .wfd-icon-btn,
+  .wfd-avatar {
+    border-radius: 50%;
+    justify-content: flex-start;
+    padding: 0.5rem 0.75rem;
+    gap: 10px;
+  }
+  .wfd-brand-name {
+    font-size: 18px;
+  }
+
+  .wfd-brand-sub {
+    font-size: 12px;
+  }
+
+  .navbar .container {
+    width: 100% !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .recipe-section {
+    padding: 1rem;
+  }
+
+  .recipe-layout {
+    grid-template-columns: 1fr;
+    border-radius: 1rem;
+  }
+
+  .recipe-image-wrapper {
+    height: 280px;
+    min-height: unset;
+    border-radius: 0;
+  }
+
+  .recipe-info-col {
+    padding: 1.2rem;
+  }
+
+  .recipe-title {
+    font-size: 1.4rem;
+  }
+
+  .recipe-tab {
+    margin-right: 1rem;
+    font-size: 0.82rem;
+  }
+}

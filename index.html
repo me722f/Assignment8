@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <!-- FontAwesome Style Sheet -->
+    <link rel="stylesheet" href="css/all.min.css" />
+    <!-- Bootstrap style Sheet -->
+    <link rel="stylesheet" href="css/bootstrap.min.css" />
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="css/style.css" />
+    <!-- Media Style Sheet -->
+    <link rel="stylesheet" href="css/media.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg wfd-navbar">
+      <div class="container">
+        <!-- Brand -->
+        <a class="navbar-brand wfd-brand" href="#">
+          <div class="wfd-logo">
+            <i class="fa-solid fa-utensils"></i>
+          </div>
+          <div>
+            <div class="wfd-brand-name">What's For Dinner</div>
+            <div class="wfd-brand-sub">Your daily meal inspiration</div>
+          </div>
+        </a>
+
+        <!-- Toggler -->
+        <button
+          class="navbar-toggler wfd-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#mainNav"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <!-- Right Icons -->
+        <div class="collapse navbar-collapse" id="mainNav">
+          <div
+            class="ms-auto d-flex flex-column flex-lg-row align-items-lg-center gap-2 wfd-actions"
+          >
+            <a href="#" class="wfd-icon-btn">
+              <i class="fa-solid fa-bookmark"></i>
+            </a>
+
+            <a href="#" class="wfd-icon-btn">
+              <i class="fa-solid fa-clock-rotate-left"></i>
+            </a>
+
+            <a href="#" class="wfd-icon-btn">
+              <i class="fa-solid fa-gear"></i>
+            </a>
+
+            <a href="#" class="wfd-avatar"> </a>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ── Recipe Section ── -->
+    <section class="recipe-section">
+      <div class="recipe-layout">
+        <!-- LEFT: Image + Stats -->
+        <div class="recipe-image-col">
+          <div class="recipe-image-wrapper">
+            <!-- JS updates src and alt -->
+            <img id="recipe-img" src="" alt="" />
+
+            <!-- Rating badge -->
+            <div class="recipe-rating">
+              <i class="fa-solid fa-star"></i>
+              <span id="recipe-rating-value"></span>
+              <span id="recipe-reviews"></span>
+            </div>
+          </div>
+
+          <!-- Stats card -->
+          <div class="recipe-stats">
+            <div class="stat-item">
+              <i class="fa-regular fa-clock clock"></i>
+              <span class="stat-label">Prep Time</span>
+              <span class="stat-value" id="recipe-prep"></span>
+            </div>
+            <div class="stat-item">
+              <i class="fa-solid fa-fire-burner fire"></i>
+              <span class="stat-label">Cook Time</span>
+              <span class="stat-value" id="recipe-cook"></span>
+            </div>
+            <div class="stat-item">
+              <i class="fa-solid fa-users people"></i>
+              <span class="stat-label">Servings</span>
+              <span class="stat-value" id="recipe-serve"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Info -->
+        <div class="recipe-info-col">
+          <!-- Tags — filled by JS -->
+          <div id="recipe-tags" class="recipe-tags"></div>
+
+          <!-- Title + Action buttons -->
+          <div class="recipe-title-row">
+            <h1 id="recipe-title" class="recipe-title"></h1>
+            <div class="recipe-actions">
+              <a href="#" class="action-btn" title="Save"
+                ><i class="fa-solid fa-bookmark"></i
+              ></a>
+              <a href="#" class="action-btn" title="Share"
+                ><i class="fa-solid fa-share-nodes"></i
+              ></a>
+            </div>
+          </div>
+
+          <!-- Description -->
+          <p id="recipe-desc" class="recipe-desc"></p>
+
+          <!-- Tabs -->
+          <div class="recipe-tabs">
+            <button
+              class="recipe-tab active"
+              onclick="switchTab(this, 'ingredients')"
+            >
+              <i class="fa-solid fa-list-ul"></i> Ingredients
+            </button>
+            <button
+              class="recipe-tab"
+              onclick="switchTab(this, 'instructions')"
+            >
+              <i class="fa-solid fa-book-open"></i> Instructions
+            </button>
+            <button class="recipe-tab" onclick="switchTab(this, 'nutrition')">
+              <i class="fa-solid fa-chart-pie"></i> Nutrition
+            </button>
+            <button class="recipe-tab" onclick="switchTab(this, 'tips')">
+              <i class="fa-solid fa-lightbulb"></i> Chef's Tips
+            </button>
+          </div>
+
+          <!-- Ingredients tab — list filled by JS -->
+          <div id="tab-ingredients" class="tab-content-panel">
+            <div id="ingredients-list" class="ingredients-box"></div>
+          </div>
+
+          <!-- Instructions tab -->
+          <div
+            id="tab-instructions"
+            class="tab-content-panel"
+            style="display: none"
+          >
+            <div class="ingredients-box">
+              <div class="ingredient-item">
+                <div class="ingredient-num">1</div>
+                Boil pasta in heavily salted water until al dente.
+              </div>
+              <div class="ingredient-item">
+                <div class="ingredient-num">2</div>
+                Fry pancetta in a pan until golden and crispy.
+              </div>
+              <div class="ingredient-item">
+                <div class="ingredient-num">3</div>
+                Whisk eggs with grated cheese and black pepper.
+              </div>
+              <div class="ingredient-item">
+                <div class="ingredient-num">4</div>
+                Drain pasta, reserving 1 cup of pasta water.
+              </div>
+              <div class="ingredient-item">
+                <div class="ingredient-num">5</div>
+                Off heat, mix pasta with pancetta then egg mixture.
+              </div>
+              <div class="ingredient-item">
+                <div class="ingredient-num">6</div>
+                Add pasta water gradually to reach creamy consistency.
+              </div>
+              <div class="ingredient-item">
+                <div class="ingredient-num">7</div>
+                Serve immediately with extra cheese and pepper.
+              </div>
+            </div>
+          </div>
+
+          <!-- Nutrition tab -->
+          <div
+            id="tab-nutrition"
+            class="tab-content-panel"
+            style="display: none"
+          >
+            <div class="ingredients-box">
+              <div class="ingredient-item">
+                <div class="ingredient-num">
+                  <i class="fa-solid fa-fire fa-xs"></i>
+                </div>
+                Calories: 620 kcal per serving
+              </div>
+              <div class="ingredient-item">
+                <div class="ingredient-num">
+                  <i class="fa-solid fa-drumstick-bite fa-xs"></i>
+                </div>
+                Protein: 28g
+              </div>
+              <div class="ingredient-item">
+                <div class="ingredient-num">
+                  <i class="fa-solid fa-wheat-awn fa-xs"></i>
+                </div>
+                Carbohydrates: 72g
+              </div>
+              <div class="ingredient-item">
+                <div class="ingredient-num">
+                  <i class="fa-solid fa-droplet fa-xs"></i>
+                </div>
+                Fat: 24g
+              </div>
+              <div class="ingredient-item">
+                <div class="ingredient-num">
+                  <i class="fa-solid fa-circle fa-xs"></i>
+                </div>
+                Saturated Fat: 9g
+              </div>
+              <div class="ingredient-item">
+                <div class="ingredient-num">
+                  <i class="fa-solid fa-shrimp fa-xs"></i>
+                </div>
+                Sodium: 780mg
+              </div>
+            </div>
+          </div>
+
+          <!-- Chef's Tips tab -->
+          <div id="tab-tips" class="tab-content-panel" style="display: none">
+            <div class="ingredients-box">
+              <div class="ingredient-item">
+                <div class="ingredient-num">
+                  <i class="fa-solid fa-star fa-xs"></i>
+                </div>
+                Never add cream — creaminess comes from eggs and pasta water.
+              </div>
+              <div class="ingredient-item">
+                <div class="ingredient-num">
+                  <i class="fa-solid fa-star fa-xs"></i>
+                </div>
+                Use guanciale (cured pork cheek) for authentic flavor.
+              </div>
+              <div class="ingredient-item">
+                <div class="ingredient-num">
+                  <i class="fa-solid fa-star fa-xs"></i>
+                </div>
+                Remove pan from heat before adding egg mixture.
+              </div>
+              <div class="ingredient-item">
+                <div class="ingredient-num">
+                  <i class="fa-solid fa-star fa-xs"></i>
+                </div>
+                Reserve more pasta water than you think you need.
+              </div>
+              <div class="ingredient-item">
+                <div class="ingredient-num">
+                  <i class="fa-solid fa-star fa-xs"></i>
+                </div>
+                Pecorino Romano gives more punch than Parmesan alone.
+              </div>
+            </div>
+          </div>
+
+          <!-- CTA Button -->
+          <button class="try-btn" onclick="tryAnotherRecipe()">
+            <i class="fa-solid fa-rotate"></i> Try Another Recipe
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <script src="js/bootstrap.bundle.min.js"></script>
+    <script src="js/index.js"></script>
+  </body>
+</html>
